@@ -1,0 +1,35 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      - POSTGRES_DB=notes
+      - POSTGRES_USER=notes
+      - POSTGRES_PASSWORD=notes
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "notes", "-d", "notes"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+  api:
+    build: .
+    ports:
+      - "8500:5000"
+    environment:
+      - DB_HOST=db
+      - DB_NAME=notes
+      - DB_USER=notes
+      - DB_PASSWORD=notes
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  dbdata: 
+
+
+
+
+
+
+
